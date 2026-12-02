@@ -15,11 +15,36 @@ namespace Sulu\Mcp\Tests\Unit\Application\Content;
 
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\TestCase;
+use Prophecy\PhpUnit\ProphecyTrait;
+use Sulu\Component\Localization\Manager\LocalizationManagerInterface;
 use Sulu\Mcp\Application\Content\ContentLocales;
 
 #[CoversClass(ContentLocales::class)]
 final class ContentLocalesTest extends TestCase
 {
+    use ProphecyTrait;
+
+    public function testTheLocalesComeFromTheWebspaceLocalizations(): void
+    {
+        $localizationManager = $this->prophesize(LocalizationManagerInterface::class);
+        $localizationManager->getLocales()->willReturn(['en', 'de', 'ja']);
+
+        $contentLocales = ContentLocales::fromLocalizationManager($localizationManager->reveal());
+
+        self::assertNull($contentLocales->refusal('ja'));
+        self::assertSame('Use one of: en, de, ja.', $contentLocales->refusal('xx')['hint'] ?? null);
+    }
+
+    public function testALocaleOfSeveralWebspacesIsListedOnce(): void
+    {
+        $localizationManager = $this->prophesize(LocalizationManagerInterface::class);
+        $localizationManager->getLocales()->willReturn(['en', 'de', 'en']);
+
+        $contentLocales = ContentLocales::fromLocalizationManager($localizationManager->reveal());
+
+        self::assertSame('Use one of: en, de.', $contentLocales->refusal('xx')['hint'] ?? null);
+    }
+
     public function testALocaleOfTheSiteIsAccepted(): void
     {
         self::assertNull((new ContentLocales(['en', 'de']))->refusal('de'));

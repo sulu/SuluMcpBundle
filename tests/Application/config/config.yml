@@ -16,6 +16,15 @@ sulu_security:
     checker:
         enabled: true
 
+# The languages of the administration interface. Kept narrower than the webspace
+# localizations (en, de) on purpose: content is written in the webspace locales,
+# and a tool that validated against this list would refuse German.
+sulu_core:
+    locales:
+        en: English
+    translations:
+        - en
+
 twig:
     paths:
         - '%kernel.project_dir%/templates'

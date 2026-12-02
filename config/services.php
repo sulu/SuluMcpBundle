@@ -178,7 +178,8 @@ return static function(ContainerConfigurator $container): void {
         ->arg('$extensions', tagged_iterator('sulu_mcp.content_type_extension'));
 
     $services->set(ContentLocales::class)
-        ->arg('$locales', '%sulu_core.locales%');
+        ->factory([ContentLocales::class, 'fromLocalizationManager'])
+        ->args([new Reference('sulu.core.localization_manager')]);
 
     $services->set(AccessControlFilterFactory::class)
         ->arg('$security', new Reference('security.helper'))
