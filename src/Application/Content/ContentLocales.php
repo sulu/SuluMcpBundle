@@ -13,9 +13,14 @@ declare(strict_types=1);
 
 namespace Sulu\Mcp\Application\Content;
 
+use Sulu\Component\Localization\Manager\LocalizationManagerInterface;
+
 /**
  * The locales content can be written in: the ones of all webspaces, which is also what the
- * admin offers for snippets, articles and categories (`sulu_core.locales`).
+ * admin offers for snippets, articles and categories (`LocalizationManagerInterface::getLocales()`).
+ *
+ * `sulu_core.locales` is a different list: the languages of the administration interface. A project
+ * often translates its content into more languages than its editors use the admin in.
  *
  * Without the check a create or update tool stores a translation in any string it is given.
  * It is then only reachable through a list in that locale.
@@ -30,6 +35,11 @@ final readonly class ContentLocales
     public function __construct(
         private array $locales,
     ) {
+    }
+
+    public static function fromLocalizationManager(LocalizationManagerInterface $localizationManager): self
+    {
+        return new self(\array_values(\array_unique($localizationManager->getLocales())));
     }
 
     /**
