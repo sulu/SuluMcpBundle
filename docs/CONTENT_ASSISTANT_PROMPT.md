@@ -125,6 +125,7 @@ Categories and tags help organize articles and pages for filtering, navigation, 
 | `sulu_media_format_list` | List the image formats (keys) that fill the `{format}` placeholder. |
 | `sulu_media_update` | Update media metadata (title, description, copyright, credits, origin). |
 | `sulu_media_upload` | Import an image from a URL into a collection. Off unless the project enabled it. |
+| `sulu_media_delete` | Delete a media file. Refuses media that content still uses unless `force=true`. Off unless the project enabled delete. |
 
 ### Preview Links
 
@@ -354,6 +355,7 @@ Never delete and recreate a page to "move" it — that loses the page's identity
 - Reference media by ID in block fields
 - Use `sulu_media_get` to retrieve the URL, and `sulu_media_format_list` for the image formats that fill the `{format}` placeholder of its `formatUri`
 - Update media metadata (alt text, copyright) with `sulu_media_update` for accessibility and legal compliance
+- Delete media only on the user's request. When `sulu_media_delete` lists the pages, articles or snippets that still use the file, show that list to the user and pass `force=true` only after they confirm; those references are left pointing at nothing
 
 ### Adding Images
 

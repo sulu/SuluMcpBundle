@@ -22,6 +22,7 @@ use Sulu\Mcp\UserInterface\Mcp\Tool\Block\BlockRemoveTool;
 use Sulu\Mcp\UserInterface\Mcp\Tool\Content\ContentDeleteTool;
 use Sulu\Mcp\UserInterface\Mcp\Tool\Content\ContentPublishTool;
 use Sulu\Mcp\UserInterface\Mcp\Tool\Content\ContentUnpublishTool;
+use Sulu\Mcp\UserInterface\Mcp\Tool\Media\MediaDeleteTool;
 use Sulu\Mcp\UserInterface\Mcp\Tool\Media\MediaUploadTool;
 use Sulu\Mcp\UserInterface\Mcp\Tool\Page\PageMoveTool;
 use Sulu\Mcp\UserInterface\Mcp\Tool\Page\PageReorderTool;
@@ -40,6 +41,7 @@ final class DangerousToolsPassTest extends TestCase
         ContentDeleteTool::class,
         TagDeleteTool::class,
         CategoryDeleteTool::class,
+        MediaDeleteTool::class,
         ContentPublishTool::class,
         ContentUnpublishTool::class,
         PreviewLinkRevokeTool::class,
@@ -65,6 +67,7 @@ final class DangerousToolsPassTest extends TestCase
             ContentDeleteTool::class,
             TagDeleteTool::class,
             CategoryDeleteTool::class,
+            MediaDeleteTool::class,
         ]);
         $this->assertDefinitionsPresent($container, [
             ContentPublishTool::class,
@@ -79,6 +82,7 @@ final class DangerousToolsPassTest extends TestCase
             'sulu_content_delete',
             'sulu_tag_delete',
             'sulu_category_delete',
+            'sulu_media_delete',
         ], $container->getParameter('sulu_mcp.disabled_tool_names'));
     }
 
@@ -105,6 +109,7 @@ final class DangerousToolsPassTest extends TestCase
             ContentDeleteTool::class,
             TagDeleteTool::class,
             CategoryDeleteTool::class,
+            MediaDeleteTool::class,
             BlockRemoveTool::class,
             MediaUploadTool::class,
         ]);
@@ -129,6 +134,7 @@ final class DangerousToolsPassTest extends TestCase
             ContentDeleteTool::class,
             TagDeleteTool::class,
             CategoryDeleteTool::class,
+            MediaDeleteTool::class,
             ContentPublishTool::class,
             ContentUnpublishTool::class,
             PreviewLinkRevokeTool::class,
@@ -157,6 +163,7 @@ final class DangerousToolsPassTest extends TestCase
             ContentDeleteTool::class,
             TagDeleteTool::class,
             CategoryDeleteTool::class,
+            MediaDeleteTool::class,
             ContentPublishTool::class,
             ContentUnpublishTool::class,
             PreviewLinkRevokeTool::class,

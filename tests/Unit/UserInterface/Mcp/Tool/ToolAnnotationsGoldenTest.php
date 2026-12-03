@@ -79,6 +79,7 @@ final class ToolAnnotationsGoldenTest extends TestCase
         'sulu_content_delete' => [false, true, true, false],
         'sulu_tag_delete' => [false, true, true, false],
         'sulu_category_delete' => [false, true, true, false],
+        'sulu_media_delete' => [false, true, true, false],
         'sulu_preview_link_revoke' => [false, true, true, false],
         'sulu_article_update' => [false, true, true, false],
         'sulu_block_update' => [false, true, true, false],
