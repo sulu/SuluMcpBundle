@@ -177,7 +177,7 @@ its own category with `#[DangerousTool('its_category')]` and gets the same opt-i
 sulu_mcp:
     server_url: '%env(SULU_MCP_SERVER_URL)%'
     dangerous_tools:
-        delete: false        # sulu_content_delete, sulu_tag_delete, sulu_category_delete
+        delete: false        # sulu_content_delete, sulu_tag_delete, sulu_category_delete, sulu_media_delete
         publish: false       # sulu_content_publish, sulu_content_unpublish, sulu_preview_link_revoke, sulu_page_move, sulu_page_reorder
         block_remove: false  # sulu_block_remove
         media_upload: false  # sulu_media_upload
@@ -185,7 +185,7 @@ sulu_mcp:
 
 ### Available tools
 
-42 tools spanning the core Sulu domains:
+43 tools spanning the core Sulu domains:
 
 | Domain | Count | Examples |
 |--------|-------|----------|
@@ -194,7 +194,7 @@ sulu_mcp:
 | Articles | 4 | `sulu_article_create`, `sulu_article_update`, `sulu_article_get`, `sulu_article_list` |
 | Snippets | 4 | `sulu_snippet_create`, `sulu_snippet_update`, `sulu_snippet_get`, `sulu_snippet_list` |
 | Unified content | 3 | `sulu_content_delete`, `sulu_content_publish`, `sulu_content_unpublish` |
-| Media | 5 | `sulu_media_list`, `sulu_media_get`, `sulu_media_format_list`, `sulu_media_update`, `sulu_media_upload` |
+| Media | 6 | `sulu_media_list`, `sulu_media_get`, `sulu_media_format_list`, `sulu_media_update`, `sulu_media_upload`, `sulu_media_delete` |
 | Taxonomy | 6 | `sulu_tag_*`, `sulu_category_*` |
 | Preview | 2 | `sulu_preview_link_generate`, `sulu_preview_link_revoke` |
 | Navigation | 1 | `sulu_navigation_get` |

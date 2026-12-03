@@ -98,6 +98,7 @@ use Sulu\Mcp\UserInterface\Mcp\Tool\Content\ContentPublishTool;
 use Sulu\Mcp\UserInterface\Mcp\Tool\Content\ContentUnpublishTool;
 use Sulu\Mcp\UserInterface\Mcp\Tool\ContentSearchTool;
 use Sulu\Mcp\UserInterface\Mcp\Tool\GetContextTool;
+use Sulu\Mcp\UserInterface\Mcp\Tool\Media\MediaDeleteTool;
 use Sulu\Mcp\UserInterface\Mcp\Tool\Media\MediaFormatListTool;
 use Sulu\Mcp\UserInterface\Mcp\Tool\Media\MediaGetTool;
 use Sulu\Mcp\UserInterface\Mcp\Tool\Media\MediaListTool;
@@ -413,6 +414,9 @@ return static function(ContainerConfigurator $container): void {
     $services->set(MediaFormatListTool::class)
         ->arg('$formatManager', service('sulu_media.format_manager'));
     $services->set(MediaUpdateTool::class);
+    // the reference index lives in SuluReferenceBundle, which a project may leave out; MediaController takes it the same way
+    $services->set(MediaDeleteTool::class)
+        ->arg('$referenceRepository', new Reference('sulu_reference.reference_repository', ContainerInterface::NULL_ON_INVALID_REFERENCE));
 
     $services->set(MediaSourceUrlResolver::class)
         ->arg('$serverUrl', '%sulu_mcp.server_url%')

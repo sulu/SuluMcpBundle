@@ -16,7 +16,7 @@ sulu_mcp:
     # Opt-in flags for tools with hard-to-reverse side effects.
     # All categories default to false.
     dangerous_tools:
-        delete: false        # sulu_content_delete, sulu_tag_delete, sulu_category_delete
+        delete: false        # sulu_content_delete, sulu_tag_delete, sulu_category_delete, sulu_media_delete
         publish: false       # sulu_content_publish, sulu_content_unpublish, sulu_preview_link_revoke, sulu_page_move, sulu_page_reorder
         block_remove: false  # sulu_block_remove
         media_upload: false  # sulu_media_upload
@@ -175,7 +175,7 @@ Booleans gating high-impact tools, keyed by category. Each flag is independent â
 
 | Flag | Tools enabled when `true` |
 |------|---------------------------|
-| `delete` | `sulu_content_delete` (content types via `resourceKey`), `sulu_tag_delete`, `sulu_category_delete` |
+| `delete` | `sulu_content_delete` (content types via `resourceKey`), `sulu_tag_delete`, `sulu_category_delete`, `sulu_media_delete` |
 | `publish` | `sulu_content_publish` (content types via `resourceKey`), `sulu_content_unpublish` (content types via `resourceKey`), `sulu_preview_link_revoke`, `sulu_page_move`, `sulu_page_reorder` |
 | `block_remove` | `sulu_block_remove` |
 | `media_upload` | `sulu_media_upload` |
