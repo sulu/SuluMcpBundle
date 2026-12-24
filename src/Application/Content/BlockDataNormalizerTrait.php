@@ -29,9 +29,11 @@ trait BlockDataNormalizerTrait
      * Walks into all list-typed values so inline-nested children (e.g. a section's `blocks` array)
      * also receive ids — without this, parentBlockId / block_update can't find them later.
      *
-     * @param array<array-key, mixed> $block
+     * @template TKey of array-key
      *
-     * @return array<array-key, mixed>
+     * @param array<TKey, mixed> $block
+     *
+     * @return array<TKey|'_id', mixed>
      */
     private function assignBlockIds(array $block, BlockIdGeneratorInterface $generator): array
     {
