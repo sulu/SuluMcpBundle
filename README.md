@@ -42,10 +42,19 @@ bundles, writes the routes and the configuration, including the allowed hosts of
 scopes, and adds `SULU_MCP_SERVER_URL` to `.env`. The OAuth key pair, the `league/oauth2-server-bundle` grants, the
 migration and the security setup have no Flex configurator and stay manual.
 
+`symfony/mcp-bundle` is installed along with this bundle and brings a recipe of its own. It writes two files that
+clash with this bundle's setup, so delete both after the install:
+
+- `config/routes/mcp.yaml` imports the MCP routes a second time, next to `config/routes/sulu_mcp.yaml`. The route
+  loader fails on the duplicate `type: mcp` entry, and so does `cache:clear`.
+- `config/packages/mcp.yaml` declares a `default` server at `/mcp` with `registry: '*'`. It serves every registered
+  tool, this bundle's included, outside the OAuth-protected `mcp` firewall of the
+  [required security setup](docs/configuration.md#required-security-setup).
+
 The steps below spell out everything, both for installations without Flex and for reading back what the recipe put
 into your project. Start by registering the bundle in `config/bundles.php`, along with its two required
-dependencies. `league/oauth2-server-bundle` registers itself through its own recipe, while `symfony/mcp-bundle` has
-none and is registered by ours:
+dependencies. `league/oauth2-server-bundle` and `symfony/mcp-bundle` register themselves through their own recipes,
+and ours registers `symfony/mcp-bundle` as well:
 
 ```php
 return [
