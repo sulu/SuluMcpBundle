@@ -52,6 +52,11 @@ security:
         - { path: ^/admin, roles: ROLE_USER }
 
 when@test:
+    # Sulu 3.1 enables the test user provider in the security configuration of the test
+    # kernel, which Kernel::registerContainerConfiguration() does not load
+    sulu_test:
+        enable_test_user_provider: true
+
     security:
         password_hashers:
             Symfony\Component\Security\Core\User\PasswordAuthenticatedUserInterface:
